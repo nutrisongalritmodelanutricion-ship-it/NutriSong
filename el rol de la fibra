@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infografía: Nutrición Avanzada</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!--
+    Plan: Structure SPA mirroring the source: 1. Header, 2. Fiber Deep Dive (HTML cards), 3. Micronutrients (Zinc Bar Chart, Magnesium Bar Chart), 4. Bioavailability (HTML diagram), 5. Student Activity (HTML callout).
+    Data Point: Fiber Types -> Goal: Organize -> Vis: 3-col HTML cards. Justification: Clear separation of concepts. Method: HTML/Tailwind. NO SVG/Mermaid.
+    Data Point: Zinc Sources -> Goal: Compare -> Vis: Bar Chart. Justification: Compares relative values of sources. Method: Chart.js (Canvas). NO SVG.
+    Data Point: Magnesium Sources -> Goal: Compare -> Vis: Bar Chart. Justification: Compares relative values of sources. Method: Chart.js (Canvas). NO SVG.
+    Data Point: Bioavailability (Promoters vs. Inhibitors) -> Goal: Organize/Compare -> Vis: 2-col HTML diagram. Justification: Clear side-by-side comparison. Method: HTML/Tailwind + Unicode. NO SVG/Mermaid.
+    Confirmation: No Mermaid JS or SVG graphics are used in this file.
+    Color Palette Chosen: Energetic & Playful (#55DDE0, #33658A, #2F4858, #F6AE2D, #F26419)
+    -->
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8F9FA;
+            color: #2F4858;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 320px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 384px;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div class="container mx-auto max-w-6xl p-4 md:p-8">
+
+        <header class="text-center mb-12">
+            <h1 class="text-3xl md:text-5xl font-bold text-[#2F4858] mb-3">Macronutrientes y Micronutrientes</h1>
+            <p class="text-xl md:text-2xl font-light text-[#33658A]">Más Allá de lo Básico: Funciones y Biodisponibilidad</p>
+        </header>
+
+        <section class="max-w-4xl mx-auto bg-white rounded-lg shadow-md p-6 md:p-8 mb-12">
+            <p class="text-lg text-center">
+                El conocimiento nutricional avanzado se centra en la función celular, la biodisponibilidad y las interacciones específicas, siguiendo las directrices de ingesta y prevención de salud pública dictadas por instituciones como la Secretaría de Salud y sus Normas Oficiales Mexicanas (NOM).
+            </p>
+        </section>
+
+        <section id="fibra" class="mb-12">
+            <h2 class="text-3xl font-bold text-center text-[#2F4858] mb-8">I. Macronutrientes: El Rol de la Fibra Dietética</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                
+                <div class="bg-white rounded-lg shadow-md overflow-hidden border-t-4 border-[#55DDE0]">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-[#33658A] mb-3">Fibra Soluble</h3>
+                        <p class="mb-4">Forma un gel viscoso, ralentizando la absorción de glucosa y colesterol.</p>
+                        <p class="font-semibold mb-2">Fuentes Clave:</p>
+                        <ul class="list-disc list-inside text-sm space-y-1">
+                            <li>Avena y leguminosas (frijol, lenteja)</li>
+                            <li>Cítricos y manzana</li>
+                        </ul>
+                        <p class="font-semibold mt-4 mb-2">Interacción:</p>
+                         <p class="text-sm">Ayuda al control glucémico y a disminuir el colesterol LDL (NOM-015-SSA2-2010).</p>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-md overflow-hidden border-t-4 border-[#F6AE2D]">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-[#33658A] mb-3">Fibra Insoluble</h3>
+                        <p class="mb-4">Aumenta el volumen de las heces y acelera el tránsito intestinal (efecto laxante).</p>
+                        <p class="font-semibold mb-2">Fuentes Clave:</p>
+                        <ul class="list-disc list-inside text-sm space-y-1">
+                            <li>Granos integrales y semillas</li>
+                            <li>Cáscara de frutas y verduras</li>
+                        </ul>
+                        <p class="font-semibold mt-4 mb-2">Interacción:</p>
+                         <p class="text-sm">Promueve la regularidad intestinal y previene el estreñimiento.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-md overflow-hidden border-t-4 border-[#F26419]">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-[#33658A] mb-3">Salud Intestinal (Prebiótico)</h3>
+                        <p class="mb-4">Alimenta la microbiota (bacterias benéficas) que produce Ácidos Grasos de Cadena Corta (AGCC).</p>
+                        <p class="font-semibold mb-2">Fuentes Clave:</p>
+                        <ul class="list-disc list-inside text-sm space-y-1">
+                            <li>Nopal, ajo y cebolla</li>
+                            <li>Plátano verde</li>
+                        </ul>
+                        <p class="font-semibold mt-4 mb-2">Función:</p>
+                         <p class="text-sm">Los AGCC (ej. butirato) son cruciales para la salud de la mucosa intestinal y la inmunidad local.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="micronutrientes" class="mb-12">
+            <h2 class="text-3xl font-bold text-center text-[#2F4858] mb-8">II. Micronutrientes: Funciones Específicas</h2>
+
+            <div class="bg-white rounded-lg shadow-md p-6 md:p-8 mb-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                    <div>
+                        <h3 class="text-2xl font-bold text-[#33658A] mb-4">Zinc (Zn) y Función Inmune</h3>
+                        <p class="mb-4">Esta gráfica muestra el contenido relativo de zinc en fuentes comunes. El zinc es vital para la actividad enzimática y la modulación de la respuesta inmune.</p>
+                        <ul class="list-disc list-inside space-y-2">
+                            <li><strong>Función Específica:</strong> Esencial para la actividad de más de 300 enzimas, división celular y producción de linfocitos T y NK.</li>
+                            <li><strong>Deficiencia:</strong> Aumenta la susceptibilidad a infecciones y puede causar retraso en el crecimiento.</li>
+                            <li><strong>Biodisponibilidad:</strong> Reducida por fitatos (cereales), incrementada por proteínas animales.</li>
+                        </ul>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="zincChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-md p-6 md:p-8 mb-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                    <div>
+                        <h3 class="text-2xl font-bold text-[#33658A] mb-4">Magnesio (Mg) y Salud Ósea</h3>
+                        <p class="mb-4">El magnesio es un co-factor crucial en cientos de reacciones. Esta gráfica ilustra fuentes ricas en este mineral, vital para la salud ósea y muscular.</p>
+                        <ul class="list-disc list-inside space-y-2">
+                            <li><strong>Función Específica:</strong> Co-factor en más de 600 reacciones. Regula la Vitamina D y la hormona paratiroidea (PTH), claves en la mineralización ósea.</li>
+                            <li><strong>Salud Ósea:</strong> ~60% del magnesio corporal está en los huesos. Su deficiencia se liga a osteoporosis.</li>
+                            <li><strong>Interacción:</strong> Compite con el Calcio; un desbalance puede afectar la absorción del otro.</li>
+                        </ul>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="magnesiumChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="biodisponibilidad" class="mb-12">
+            <h2 class="text-3xl font-bold text-center text-[#2F4858] mb-4">III. El Concepto Clave: Biodisponibilidad</h2>
+            <p class="text-lg text-center max-w-3xl mx-auto mb-8">
+                La biodisponibilidad es la proporción de un nutriente que realmente absorbemos y utilizamos. No solo importa *qué* comemos, sino *cómo* interactúa.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+                
+                <div class="bg-teal-50 rounded-lg shadow-md border-l-4 border-[#55DDE0] p-6">
+                    <h3 class="text-2xl font-bold text-[#33658A] mb-4">Promotores de Absorción ⬆️</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <span class="text-xl mr-3">🍊</span>
+                            <div>
+                                <span class="font-bold">Vitamina C</span>
+                                <p class="text-sm">Aumenta drásticamente la absorción de Hierro no hemo (presente en vegetales y legumbres).</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                             <span class="text-xl mr-3">🥑</span>
+                             <div>
+                                <span class="font-bold">Grasa Dietética</span>
+                                <p class="text-sm">Es necesaria para absorber las vitaminas liposolubles (A, D, E, K).</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="bg-orange-50 rounded-lg shadow-md border-l-4 border-[#F26419] p-6">
+                    <h3 class="text-2xl font-bold text-[#F26419] mb-4">Inhibidores de Absorción 🚫</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <span class="text-xl mr-3">🌾</span>
+                            <div>
+                                <span class="font-bold">Fitatos</span>
+                                <p class="text-sm">(En cereales integrales, legumbres) Se unen al Calcio, Zinc y Hierro, impidiendo su absorción.</p>
+                            </div>
+                        </li>
+                         <li class="flex items-start">
+                            <span class="text-xl mr-3">🥬</span>
+                            <div>
+                                <span class="font-bold">Oxalatos</span>
+                                <p class="text-sm">(En espinacas, acelgas) Se unen al Calcio, reduciendo su disponibilidad.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="actividad" class="mb-12">
+            <h2 class="text-3xl font-bold text-center text-[#2F4858] mb-8">IV. Actividad Sugerida</h2>
+            <div class="bg-yellow-50 border-l-4 border-[#F6AE2D] text-[#2F4858] p-6 md:p-8 rounded-r-lg max-w-4xl mx-auto shadow-md">
+                <h3 class="text-2xl font-bold text-gray-800 mb-4">Tarea: Estudio de Caso de Micronutriente</h3>
+                <p class="mb-3 font-semibold">Objetivo: Aplicar los principios de función, ingesta y fuentes en un contexto de salud pública real.</p>
+                <ol class="list-decimal list-inside space-y-2">
+                    <li><strong>Selección:</strong> Elige un micronutriente (ej. Yodo, Calcio, Folato, Vitamina D).</li>
+                    <li><strong>Investigación de Caso:</strong> Investiga un caso documentado de deficiencia o exceso (ej. Bocio por deficiencia de Yodo).</li>
+                    <li><strong>Fuentes Alimentarias:</strong> Identifica 5 fuentes principales consumidas en México.</li>
+                    <li><strong>Recomendaciones Oficiales:</strong> Busca en las NOM Mexicanas (ej. NOM-043) la Ingesta Diaria Recomendada (IDR) o Límite Máximo (UL) para un grupo de edad.</li>
+                    <li><strong>Presentación:</strong> Elabora una ficha de estudio resumiendo el caso, las fuentes y las recomendaciones.</li>
+                </ol>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        window.onload = function() {
+            const chartColors = {
+                primary: '#55DDE0',
+                primaryDark: '#33658A',
+                secondary: '#F6AE2D',
+                secondaryDark: '#F26419',
+                text: '#2F4858'
+            };
+
+            const tooltipTitleCallback = function(tooltipItems) {
+                const item = tooltipItems[0];
+                let label = item.chart.data.labels[item.dataIndex];
+                if (Array.isArray(label)) {
+                    return label.join(' ');
+                } else {
+                    return label;
+                }
+            };
+            
+            Chart.defaults.font.family = 'Inter';
+            Chart.defaults.font.size = 14;
+            Chart.defaults.color = chartColors.text;
+
+            const zincCtx = document.getElementById('zincChart').getContext('2d');
+            const zincChart = new Chart(zincCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Ostras', 'Carnes Rojas (res)', 'Pollo', 'Frijoles'],
+                    datasets: [{
+                        label: 'Contenido Relativo de Zinc',
+                        data: [100, 70, 40, 25],
+                        backgroundColor: chartColors.secondary,
+                        borderColor: chartColors.secondaryDark,
+                        borderWidth: 2,
+                        borderRadius: 5
+                    }]
+                },
+                options: {
+                    maintainAspectRatio: false,
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            backgroundColor: '#FFFFFF',
+                            titleColor: '#2F4858',
+                            bodyColor: '#2F4858',
+                            borderColor: '#DDDDDD',
+                            borderWidth: 1,
+                            callbacks: {
+                                title: tooltipTitleCallback
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                color: '#EEEEEE'
+                            }
+                        },
+                        x: {
+                             grid: {
+                                display: false
+                            }
+                        }
+                    }
+                }
+            });
+
+            const magnesiumCtx = document.getElementById('magnesiumChart').getContext('2d');
+            const magnesiumChart = new Chart(magnesiumCtx, {
+                type: 'bar',
+                data: {
+                    labels: [['Semillas de', 'Calabaza'], 'Espinacas', 'Almendras', 'Aguacate'],
+                    datasets: [{
+                        label: 'Contenido Relativo de Magnesio',
+                        data: [100, 65, 50, 30],
+                        backgroundColor: chartColors.primary,
+                        borderColor: chartColors.primaryDark,
+                        borderWidth: 2,
+                        borderRadius: 5
+                    }]
+                },
+                options: {
+                    maintainAspectRatio: false,
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            backgroundColor: '#FFFFFF',
+                            titleColor: '#2F4858',
+                            bodyColor: '#2F4858',
+                            borderColor: '#DDDDDD',
+                            borderWidth: 1,
+                            callbacks: {
+                                title: tooltipTitleCallback
+                            }
+                        }
+                    },
+                     scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                color: '#EEEEEE'
+                            }
+                        },
+                        x: {
+                             grid: {
+                                display: false
+                            }
+                        }
+                    }
+                }
+            });
+        };
+    </script>
+</body>
+</html>
